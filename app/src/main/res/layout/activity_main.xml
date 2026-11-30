@@ -148,6 +148,14 @@
             android:text="リアルタイムカメラで採点" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/voiceScoreButton"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="10dp"
+            android:text="@string/voice_score_title" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/cameraButton"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="match_parent"

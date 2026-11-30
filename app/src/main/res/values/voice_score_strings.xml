@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="voice_score_title">音声で合計</string>
+    <string name="voice_score_instructions">マイクをオンにして「開始、いちたすにたすご、合計」と話してください。続けて「次」「とりけし」「やり直し」「終了」も声で操作できます。</string>
+    <string name="voice_score_mic_off">マイクはオフです</string>
+    <string name="voice_score_mic_on">聞き取り中</string>
+    <string name="voice_score_mic_processing">認識中…</string>
+    <string name="voice_score_mic_speaking">読み上げ中</string>
+    <string name="voice_score_enable">マイクをオン</string>
+    <string name="voice_score_disable">マイクをオフ</string>
+    <string name="voice_score_points">入力した点数</string>
+    <string name="voice_score_empty">—</string>
+    <string name="voice_score_total">合計は%1$d点です</string>
+    <string name="voice_score_start">開始</string>
+    <string name="voice_score_undo">取り消し</string>
+    <string name="voice_score_sum">合計</string>
+    <string name="voice_score_next">次の答案</string>
+    <string name="voice_score_started">この答案の点数を入力できます</string>
+    <string name="voice_score_next_ready">次の答案です。</string>
+    <string name="voice_score_reset">この答案をやり直します。</string>
+    <string name="voice_score_finished">音声入力を終了しました。</string>
+    <string name="voice_score_added">点数を追加しました</string>
+    <string name="voice_score_undone">最後の点数を取り消しました</string>
+    <string name="voice_score_need_start">「開始」と言ってください。</string>
+    <string name="voice_score_need_score">点数が入力されていません。</string>
+    <string name="voice_score_need_operand">「足す」の次の点数を入力してください。</string>
+    <string name="voice_score_invalid">点数を読み取れませんでした。「1足す2」などと言い直してください。</string>
+    <string name="voice_score_mic_denied">マイクの使用が許可されていません。文字入力を使えます。</string>
+    <string name="voice_score_no_model">端末内で日本語を認識できません。端末の音声認識の設定を確認するか、文字入力を使ってください。</string>
+    <string name="voice_score_model_missing">日本語の音声認識データが利用できません。端末内で使うためのデータを準備できます。</string>
+    <string name="voice_score_model_prepare">日本語の認識データを準備</string>
+    <string name="voice_score_model_downloading">日本語の認識データを準備しています…</string>
+    <string name="voice_score_model_ready">日本語の認識データを準備しました。マイクをオンにして試してください。</string>
+    <string name="voice_score_model_scheduled">認識データの準備を予約しました。しばらく待ってからマイクをオンにしてください。</string>
+    <string name="voice_score_model_failed">認識データを準備できませんでした。通信を確認して再試行できます。</string>
+    <string name="voice_score_mic_error">聞き取りを停止しました。マイクをオンにして再試行できます。</string>
+    <string name="voice_score_tts_unavailable">端末内の日本語音声を利用できないため、読み上げできませんでした。</string>
+    <string name="voice_score_manual_title">文字で入力・動作確認</string>
+    <string name="voice_score_manual_hint">開始、いちたすにたすご、ごうけい</string>
+    <string name="voice_score_manual_sample">例文を入力</string>
+    <string name="voice_score_manual_apply">入力を反映</string>
+    <string name="voice_score_transcript">認識・入力した文　%1$s</string>
+</resources>

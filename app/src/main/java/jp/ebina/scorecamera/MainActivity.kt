@@ -76,6 +76,9 @@ class MainActivity : AppCompatActivity() {
         binding.galleryButton.setOnClickListener {
             pickPhoto.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
+        binding.voiceScoreButton.setOnClickListener {
+            startActivity(Intent(this, VoiceScoreActivity::class.java))
+        }
     }
 
     private fun requestCameraThen(action: () -> Unit) {
