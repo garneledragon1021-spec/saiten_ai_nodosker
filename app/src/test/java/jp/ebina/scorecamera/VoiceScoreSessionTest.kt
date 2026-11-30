@@ -13,6 +13,27 @@ class VoiceScoreSessionTest {
         assertEquals(8L, session.total)
     }
 
+    @Test fun separatedScoresAndHaiWorkInOneUtterance() {
+        val session = VoiceScoreSession()
+        assertEquals(Result.TOTAL, session.submit("開始、いち、に、ご、はい"))
+        assertEquals("1 + 2 + 5", session.expression)
+        assertEquals(8L, session.total)
+        assertEquals(Result.TOTAL, session.submit("次、12 点 34, 5足す６ ハイ"))
+        assertEquals("12 + 34 + 5 + 6", session.expression)
+        assertEquals(57L, session.total)
+    }
+
+    @Test fun haiCanFollowSeparateScoresAndRequiresAtLeastOneScore() {
+        val session = VoiceScoreSession()
+        assertEquals(Result.STARTED, session.submit("開始"))
+        assertEquals(Result.NEED_SCORE, session.submit("はい"))
+        assertEquals(Result.ADDED, session.submit("125"))
+        assertEquals(Result.ADDED, session.submit("5点"))
+        assertEquals(Result.TOTAL, session.submit("はい。"))
+        assertEquals("125 + 5", session.expression)
+        assertEquals(130L, session.total)
+    }
+
     @Test fun recognitionVariantFiveKeiCountsAsTotalWithoutChangingScores() {
         val session = VoiceScoreSession()
         assertEquals(Result.TOTAL, session.submit("開始、1足す2足す5、５ 系。"))
@@ -60,7 +81,8 @@ class VoiceScoreSessionTest {
         assertEquals(Result.NEED_START, session.submit("1足す2 合計"))
         assertEquals(Result.TOTAL, session.submit("開始、4 合計"))
         assertEquals(Result.INVALID, session.submit("開始、9足すえー足す5合計"))
-        assertEquals(Result.INVALID, session.submit("1、2 合計"))
+        assertEquals(Result.INVALID, session.submit("1.2 合計"))
+        assertEquals(Result.INVALID, session.submit("1,000 合計"))
         assertEquals("4", session.expression)
         assertEquals(4L, session.total)
     }

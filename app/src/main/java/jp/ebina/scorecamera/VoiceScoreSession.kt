@@ -39,7 +39,7 @@ internal class VoiceScoreSession {
 
         val totalCommand = totalSuffix.find(text)
         if (totalCommand != null) text = text.substring(0, totalCommand.range.first).trimSeparators()
-        var formula = text.replace("足す", "+").replace("たす", "+")
+        var formula = text.replace(scoreUnitSpacing, "").replace("足す", "+").replace("たす", "+")
         if (formula.startsWith('+')) {
             if (previousScoreCount == 0 || needsOperand) return Result.INVALID
             formula = formula.removePrefix("+").trimSeparators()
@@ -51,7 +51,9 @@ internal class VoiceScoreSession {
             if (totalCommand == null) return Result.INVALID
             emptyList()
         } else {
-            terms.split('+').map { parseScore(it.trimSeparators()) ?: return Result.INVALID }
+            terms.split('+')
+                .flatMap { scoreSeparator.split(it.trimSeparators()) }
+                .map { parseScore(it) ?: return Result.INVALID }
         }
 
         if (totalCommand != null) {
@@ -89,7 +91,9 @@ internal class VoiceScoreSession {
             "やり直し" to Result.RESET, "やりなおし" to Result.RESET,
             "取り消し" to Result.UNDONE, "取消し" to Result.UNDONE, "取消" to Result.UNDONE, "とりけし" to Result.UNDONE,
         )
-        val totalSuffix = Regex("(?:合計|ごうけい|5\\s*系)$")
+        val totalSuffix = Regex("(?:合計|ごうけい|5\\s*系|はい)$")
+        val scoreSeparator = Regex("(?:[\\s、。]|,(?=\\s))+")
+        val scoreUnitSpacing = Regex("\\s+(?=点|てん)")
         val readings = mapOf(
             "ぜろ" to "〇", "れい" to "〇", "いち" to "一", "に" to "二", "さん" to "三",
             "よん" to "四", "し" to "四", "ご" to "五", "ろく" to "六", "なな" to "七",

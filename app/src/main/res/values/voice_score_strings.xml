@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="voice_score_title">音声で合計</string>
-    <string name="voice_score_instructions">マイクをオンにして「開始、いちたすにたすご、合計」と話してください。続けて「次」「とりけし」「やり直し」「終了」も声で操作できます。</string>
+    <string name="voice_score_instructions">マイクをオンにして「開始、いち、に、ご、はい」と、点数の間を少し空けて話してください。「足す」や「合計」も使えます。続けて「次」「とりけし」「やり直し」「終了」も声で操作できます。</string>
     <string name="voice_score_mic_off">マイクはオフです</string>
     <string name="voice_score_mic_on">聞き取り中</string>
     <string name="voice_score_mic_processing">認識中…</string>
@@ -36,7 +36,7 @@
     <string name="voice_score_mic_error">聞き取りを停止しました。マイクをオンにして再試行できます。</string>
     <string name="voice_score_tts_unavailable">端末内の日本語音声を利用できないため、読み上げできませんでした。</string>
     <string name="voice_score_manual_title">文字で入力・動作確認</string>
-    <string name="voice_score_manual_hint">開始、いちたすにたすご、ごうけい</string>
+    <string name="voice_score_manual_hint">開始、いち、に、ご、はい</string>
     <string name="voice_score_manual_sample">例文を入力</string>
     <string name="voice_score_manual_apply">入力を反映</string>
     <string name="voice_score_transcript">認識・入力した文　%1$s</string>
